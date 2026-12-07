@@ -65,5 +65,5 @@ GitHub Actions при каждом push и pull request запускает 4 т�
 
 Скриншоты раннего запуска показывают тесты и Bandit. Тогда для проверки зависимостей использовался `pip-audit`; в текущем pipeline его заменил OWASP Dependency-Check.
 
-![Тесты и Bandit в раннем запуске GitHub Actions](evidence/actions-summary.jpg)
+![Тесты и Bandit в раннем запуске GitHub Actions](evidence/actions-summary.png)
 
