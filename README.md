@@ -61,10 +61,9 @@ GitHub Actions при каждом push и pull request запускает 4 т�
 
 ## Доказательства проверок
 
-[Security checks #8](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630) — успешный запуск после упрощения pipeline. HTML-отчёт OWASP Dependency-Check доступен в артефакте этого запуска по ссылке выше.
+[Security checks #8](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630) — успешный запуск. HTML-отчёт OWASP Dependency-Check доступен в артефакте этого запуска по ссылке выше.
 
 Скриншоты раннего запуска показывают тесты и Bandit. Тогда для проверки зависимостей использовался `pip-audit`; в текущем pipeline его заменил OWASP Dependency-Check.
 
 ![Тесты и Bandit в раннем запуске GitHub Actions](evidence/actions-summary.jpg)
 
-![Вывод Bandit в раннем запуске GitHub Actions](evidence/actions-scanners.jpg)
