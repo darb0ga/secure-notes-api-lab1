@@ -52,16 +52,16 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/data -Headers $hea
 .\.venv\Scripts\bandit.exe -r app.py create_user.py -ll
 ```
 
-GitHub Actions при каждом push и pull request запускает 4 теста API, SAST-анализ Bandit и SCA-анализ OWASP Dependency-Check. Сканер зависимостей читает `requirements.txt`, формирует HTML-отчёт и завершает job с ошибкой при найденной уязвимости с CVSS 7 и выше. Отчёт сохраняется как артефакт в разделе **Actions**.
+GitHub Actions при каждом push и pull request запускает 4 теста API, SAST-анализ Bandit и SCA-анализ OWASP Dependency-Check. Сканер зависимостей читает `requirements.txt`, формирует HTML-отчёт во время запуска и завершает job с ошибкой при найденной уязвимости с CVSS 7 и выше. Результаты проверки видны в логах шага SCA в разделе **Actions**.
 
-Единственное исключение в [`dependency-check-suppressions.xml`](dependency-check-suppressions.xml) документирует ложное совпадение CVE-2025-45770: оно относится к другому пакету `jwt`, а не к `PyJWT`. Остальные находки продолжают проверяться. [Успешный запуск #8](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630) и [его HTML-отчёт](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630/artifacts/16068010675) показывают 2 проверенные прямые зависимости, 0 активных уязвимостей и 1 документированное исключение.
+Единственное исключение в [`dependency-check-suppressions.xml`](dependency-check-suppressions.xml) документирует ложное совпадение CVE-2025-45770: оно относится к другому пакету `jwt`, а не к `PyJWT`. Остальные находки продолжают проверяться. [Успешный запуск #8](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630) показывает 2 проверенные прямые зависимости, 0 активных уязвимостей и 1 документированное исключение.
 
 Проверка API через `curl.exe` на временной базе: запрос `GET /api/data` без токена вернул `401`, вход `POST /auth/login` — `200`, создание заметки `POST /api/data` с токеном — `201`, чтение заметок с токеном — `200`.
 
 
 ## Доказательства проверок
 
-[Security checks #8](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630) — успешный запуск. HTML-отчёт OWASP Dependency-Check доступен в артефакте этого запуска по ссылке выше.
+[Security checks #8](https://github.com/darb0ga/secure-notes-api-lab1/actions/runs/47836518630) — успешный запуск тестов и проверок безопасности.
 
 Скриншоты раннего запуска показывают тесты и Bandit. Тогда для проверки зависимостей использовался `pip-audit`; в текущем pipeline его заменил OWASP Dependency-Check.
 
