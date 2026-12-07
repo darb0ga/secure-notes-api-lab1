@@ -32,3 +32,10 @@ jobs:
             --failOnCVSS 7
             --enableExperimental
             --suppression dependency-check-suppressions.xml
+      - name: Save Dependency-Check report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: dependency-check-report
+          path: reports/dependency-check-report.html
+          if-no-files-found: warn
